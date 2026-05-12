@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>andre-st (poteuxx) — SolutionsTechnologie</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--border:#30363d;
+  --green:#39d353;--green2:#26a641;--green3:#006d32;--green4:#0e4429;
+  --text:#e6edf3;--text2:#8b949e;--blue:#58a6ff;--purple:#a371f7;
+  --orange:#f0883e;--red:#f85149;--yellow:#e3b341;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* PARTICLES */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(13,17,23,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
+.nav-logo span{color:var(--green)}
+.nav-links{display:flex;gap:20px}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-badge{background:var(--green);color:#000;border-radius:12px;padding:2px 8px;font-size:12px;font-weight:700}
+
+/* LAYOUT */
+.container{max-width:1280px;margin:0 auto;padding:24px;position:relative;z-index:1}
+.layout{display:grid;grid-template-columns:296px 1fr;gap:32px;align-items:start}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:80px}
+.avatar-wrap{position:relative;display:inline-block;margin-bottom:16px}
+.avatar{width:260px;height:260px;border-radius:50%;border:3px solid var(--border);object-fit:cover;display:block;background:linear-gradient(135deg,#1a3a2a,#0d2818);display:flex;align-items:center;justify-content:center;font-size:80px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.avatar:hover{transform:scale(1.03);box-shadow:0 0 30px rgba(57,211,83,.3)}
+.avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(135deg,var(--green),var(--purple),var(--blue)) border-box;animation:rotate 4s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.name{font-size:20px;font-weight:700;margin-bottom:2px}
+.username{color:var(--text2);font-size:16px;margin-bottom:16px}
+.bio{font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.5}
+.btn-edit{width:100%;padding:6px 16px;border:1px solid var(--border);border-radius:6px;background:var(--bg3);color:var(--text);font-size:14px;cursor:pointer;margin-bottom:16px;transition:background .2s,border-color .2s}
+.btn-edit:hover{background:#30363d;border-color:#8b949e}
+.meta{list-style:none;margin-bottom:16px}
+.meta li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2);padding:4px 0}
+.meta .icon{font-size:16px;width:20px;text-align:center}
+.meta a{color:var(--blue);text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.achievements-title{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text2)}
+.achievement-badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff8c00);font-size:28px;border:2px solid #ffd700;box-shadow:0 0 12px rgba(255,215,0,.3);cursor:pointer;transition:transform .2s;animation:float 3s ease-in-out infinite}
+.achievement-badge:hover{transform:scale(1.15)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* STATS MINI */
+.stats-mini{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.stat-pill{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text2)}
+.stat-pill strong{color:var(--text)}
+
+/* MAIN */
+.main{}
+
+/* PINNED */
+.section-title{font-size:16px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.section-title a{font-size:12px;color:var(--blue);font-weight:400;text-decoration:none}
+.pinned-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.pin-card{border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--bg2);transition:border-color .2s,transform .2s,box-shadow .2s;cursor:pointer}
+.pin-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 4px 16px rgba(57,211,83,.1)}
+.pin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pin-name{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.pin-name:hover{text-decoration:underline}
+.pin-badge{font-size:11px;border:1px solid var(--border);border-radius:20px;padding:1px 8px;color:var(--text2)}
+.pin-desc{font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.4;min-height:32px}
+.pin-lang{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.lang-dot{width:12px;height:12px;border-radius:50%}
+
+/* CONTRIBUTION GRAPH */
+.contrib-section{margin-bottom:24px}
+.contrib-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.contrib-count{font-size:14px;color:var(--text2)}
+.contrib-count strong{color:var(--text)}
+.graph-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto}
+.graph-months{display:flex;gap:0;margin-bottom:4px;padding-left:28px}
+.graph-month{font-size:11px;color:var(--text2);width:52px;flex-shrink:0}
+.graph-rows{display:flex;flex-direction:column;gap:3px}
+.graph-row{display:flex;align-items:center;gap:3px}
+.graph-label{font-size:11px;color:var(--text2);width:25px;flex-shrink:0}
+.graph-cells{display:flex;gap:3px}
+.cell{width:10px;height:10px;border-radius:2px;background:var(--bg3);transition:transform .1s;flex-shrink:0}
+.cell:hover{transform:scale(1.4);z-index:5}
+.cell.l1{background:var(--green4)}
+.cell.l2{background:var(--green3)}
+.cell.l3{background:var(--green2)}
+.cell.l4{background:var(--green)}
+.graph-legend{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--text2);justify-content:flex-end}
+.graph-legend .cell{width:10px;height:10px;border-radius:2px}
+
+/* REPOS */
+.repos-section{margin-bottom:24px}
+.repos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.repo-card{border:1px solid var(--border);border-radius:8px;padding:16px;background:var(--bg2);transition:all .2s;cursor:pointer;animation:fadeUp .5s ease both}
+.repo-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 20px rgba(88,166,255,.1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.repo-top{display:flex;align-items:start;justify-content:space-between;margin-bottom:6px}
+.repo-icon{font-size:14px;margin-right:6px}
+.repo-name{font-size:14px;font-weight:600;color:var(--blue)}
+.repo-public{font-size:11px;border:1px solid var(--border);border-radius:20px;padding:1px 8px;color:var(--text2)}
+.repo-desc{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.4;min-height:28px}
+.repo-footer{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text2)}
+.repo-stars{display:flex;align-items:center;gap:4px}
+.repo-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.tag{background:rgba(88,166,255,.1);color:var(--blue);border-radius:20px;padding:2px 8px;font-size:11px}
+
+/* ACTIVITY */
+.activity-section{margin-bottom:24px}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);animation:fadeUp .5s ease both}
+.activity-icon{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.activity-text{font-size:13px;color:var(--text2);line-height:1.5}
+.activity-text strong{color:var(--blue)}
+.activity-time{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* QUI TU ES */
+.qui-section{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:24px;position:relative;overflow:hidden}
+.qui-section::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(57,211,83,.03) 0%,transparent 60%);pointer-events:none}
+.qui-title{font-size:22px;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.qui-subtitle{font-size:13px;color:var(--text2);margin-bottom:20px}
+.qui-domains{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.domain-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;transition:all .2s}
+.domain-card:hover{border-color:var(--green);transform:scale(1.02)}
+.domain-icon{font-size:24px;margin-bottom:6px}
+.domain-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.domain-desc{font-size:11px;color:var(--text2)}
+.qui-quote{border-left:3px solid var(--green);padding-left:16px;font-size:14px;color:var(--text2);line-height:1.7;font-style:italic}
+.qui-quote strong{color:var(--text);font-style:normal}
+
+/* STORE */
+.store-section{margin-bottom:24px}
+.store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.store-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;text-align:center;transition:all .2s;cursor:pointer}
+.store-card:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 6px 20px rgba(163,113,247,.15)}
+.store-icon{font-size:28px;margin-bottom:8px}
+.store-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.store-desc{font-size:11px;color:var(--text2)}
+
+/* SKILLS */
+.skills-section{margin-bottom:24px}
+.skill-bar{margin-bottom:14px}
+.skill-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.skill-label span:last-child{color:var(--text2)}
+.skill-track{background:var(--bg3);border-radius:20px;height:8px;overflow:hidden}
+.skill-fill{height:100%;border-radius:20px;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+.skill-fill.green{background:linear-gradient(90deg,var(--green3),var(--green))}
+.skill-fill.blue{background:linear-gradient(90deg,#1e40af,var(--blue))}
+.skill-fill.purple{background:linear-gradient(90deg,#6b21a8,var(--purple))}
+.skill-fill.orange{background:linear-gradient(90deg,#92400e,var(--orange))}
+.skill-fill.red{background:linear-gradient(90deg,#7f1d1d,var(--red))}
+
+/* COUNTER STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;text-align:center;transition:all .2s;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--accent)}
+.stat-card:nth-child(1){--accent:var(--green)}
+.stat-card:nth-child(2){--accent:var(--blue)}
+.stat-card:nth-child(3){--accent:var(--purple)}
+.stat-card:nth-child(4){--accent:var(--orange)}
+.stat-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.stat-num{font-size:36px;font-weight:800;line-height:1}
+.stat-label{font-size:12px;color:var(--text2);margin-top:4px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-size:12px;color:var(--text2);position:relative;z-index:1}
+footer a{color:var(--blue);text-decoration:none}
+
+/* TOOLTIP */
+.tooltip{position:relative}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:4px 10px;border-radius:6px;font-size:12px;white-space:nowrap;z-index:100;border:1px solid var(--border)}
+
+/* TYPEWRITER */
+.typewriter{border-right:2px solid var(--green);animation:blink .7s step-end infinite}
+@keyframes blink{from,to{border-color:transparent}50%{border-color:var(--green)}}
+
+/* tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
+.tab{padding:8px 16px;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;color:var(--text2);transition:color .2s;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.tab.active{color:var(--text);border-bottom-color:var(--orange)}
+.tab-count{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:0 6px;font-size:11px}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* RESPONSIVE */
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.avatar{width:180px;height:180px;font-size:60px}.pinned-grid,.repos-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}}
+
+/* GLOW EFFECT */
+.glow{animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px var(--green),0 0 10px var(--green)}to{text-shadow:0 0 10px var(--green),0 0 20px var(--green),0 0 30px var(--green)}}
+
+/* SCROLL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="nav-logo">
+    <span>⬡</span> SolutionsTechnologie
+  </div>
+  <div class="nav-links">
+    <a href="#repos">Repos</a>
+    <a href="#store">Produits</a>
+    <a href="#qui">À propos</a>
+    <a href="https://poteuxx.github.io" target="_blank">🔗 Hub</a>
+    <span class="nav-badge">19 repos</span>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar tooltip" data-tip="andre-st • Québec 🍁">🎮</div>
+      </div>
+      <div class="name">andre-st <span style="font-size:13px;color:var(--text2);font-weight:400">he/him</span></div>
+      <div class="username">poteuxx</div>
+      <div class="bio">Constructeur de solutions. Créateur de technologies. <br>Québec 🍁 — <span class="typewriter" id="tw"></span></div>
+      <button class="btn-edit">✎ Modifier le profil</button>
+      <ul class="meta">
+        <li><span class="icon">🏢</span> <strong>SolutionsTechnologie</strong></li>
+        <li><span class="icon">📍</span> Québec, Canada</li>
+        <li><span class="icon">🔗</span> <a href="https://poteuxx.github.io" target="_blank">poteuxx.github.io</a></li>
+        <li><span class="icon">⏰</span> <span id="qc-time">11:09 (UTC -05:00)</span></li>
+      </ul>
+      <div class="stats-mini">
+        <div class="stat-pill"><strong>382</strong> contributions</div>
+        <div class="stat-pill"><strong>19</strong> repos</div>
+        <div class="stat-pill"><strong>7</strong> étoiles</div>
+      </div>
+      <div class="achievements-title">Réussites</div>
+      <div class="achievement-badge tooltip" data-tip="YOLO — Pusher en chef 🚀">🏆</div>
+
+      <div style="margin-top:20px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--text2)">Langages</div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>HTML</span><span>85%</span></div>
+          <div class="skill-track"><div class="skill-fill green" style="width:0" data-width="85%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>JavaScript</span><span>70%</span></div>
+          <div class="skill-track"><div class="skill-fill blue" style="width:0" data-width="70%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>CSS</span><span>80%</span></div>
+          <div class="skill-track"><div class="skill-fill purple" style="width:0" data-width="80%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Java / Forge</span><span>55%</span></div>
+          <div class="skill-track"><div class="skill-fill orange" style="width:0" data-width="55%"></div></div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-label"><span>Systèmes / DLL</span><span>50%</span></div>
+          <div class="skill-track"><div class="skill-fill red" style="width:0" data-width="50%"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- STATS ROW -->
+      <div class="stats-row reveal">
+        <div class="stat-card">
+          <div class="stat-num glow" data-target="19" id="s1">0</div>
+          <div class="stat-label">Repositories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="382" id="s2">0</div>
+          <div class="stat-label">Contributions 2026</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="7" id="s3">0</div>
+          <div class="stat-label">Produits ST Store</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-target="5" id="s4">0</div>
+          <div class="stat-label">Sites live déployés</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <div class="tab active" onclick="switchTab('overview')">📋 Vue d'ensemble</div>
+        <div class="tab" onclick="switchTab('repos')">📁 Repositories <span class="tab-count">19</span></div>
+        <div class="tab" onclick="switchTab('qui')">🧬 Qui tu es</div>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-content active" id="tab-overview">
+
+        <!-- PINNED -->
+        <div class="section-title reveal">📌 Épinglés <a href="#">Personnaliser</a></div>
+        <div class="pinned-grid reveal">
+          <a href="https://github.com/poteuxx/game-library" target="_blank" style="text-decoration:none">
+            <div class="pin-card">
+              <div class="pin-header"><span class="pin-name">📚 game-library</span><span class="pin-badge">Public</span></div>
+              <div class="pin-desc">Bibliothèque de jeux complète — interface moderne et catalogue organisé</div>
+              <div class="pin-lang"><div class="lang-dot" style="background:#e34c26"></div>HTML</div>
+            </div>
+          </a>
+          <a href="https://github.com/poteuxx/poteuxx.github.io" target="_blank" style="text-decoration:none">
+            <div class="pin-card">
+              <div class="pin-header"><span class="pin-name">🌐 poteuxx.github.io</span><span class="pin-badge">Public</span></div>
+              <div class="pin-desc">Hub central — Centralisation de services & outils web SolutionsTechnologie</div>
+              <div class="pin-lang"><div class="lang-dot" style="background:#e34c26"></div>HTML</div>
+            </div>
+          </a>
+          <a href="https://github.com/poteuxx/st-store" target="_blank" style="text-decoration:none">
+            <div class="pin-card">
+              <div class="pin-header"><span class="pin-name">🏪 st-store</span><span class="pin-badge">Public</span></div>
+              <div class="pin-desc">SolutionsTechnologie Store — Produits modernes, simples et performants ❤️</div>
+              <div class="pin-lang"><div class="lang-dot" style="background:#e34c26"></div>HTML ⭐ 1</div>
+            </div>
+          </a>
+          <a href="https://github.com/poteuxx/streaming-library" target="_blank" style="text-decoration:none">
+            <div class="pin-card">
+              <div class="pin-header"><span class="pin-name">🎬 streaming-library</span><span class="pin-badge">Public</span></div>
+              <div class="pin-desc">Poteuxx Streaming Hub — Netflix en VF, gratuit, sans pub, 20 serveurs</div>
+              <div class="pin-lang"><div class="lang-dot" style="background:#e34c26"></div>HTML</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- CONTRIBUTION GRAPH -->
+        <div class="contrib-section reveal">
+          <div class="contrib-header">
+            <div class="contrib-count"><strong>382 contributions</strong> au cours de la dernière année</div>
+          </div>
+          <div class="graph-wrap">
+            <div class="graph-months" id="graph-months"></div>
+            <div class="graph-rows" id="graph-rows"></div>
+            <div class="graph-legend">
+              Moins <div class="cell"></div><div class="cell l1"></div><div class="cell l2"></div><div class="cell l3"></div><div class="cell l4"></div> Plus
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY -->
+        <div class="activity-section reveal">
+          <div class="section-title">⚡ Activité récente</div>
+          <div class="activity-item"><div class="activity-icon">💬</div><div><div class="activity-text">64 commits dans <strong>streaming-library</strong>, <strong>tracks-library</strong>, <strong>poteuxx.github.io</strong>, <strong>lovetruth</strong></div><div class="activity-time">Mai 2026</div></div></div>
+          <div class="activity-item"><div class="activity-icon">📁</div><div><div class="activity-text">Création de 3 repositories — <strong>lovetruth</strong>, <strong>tracks-library</strong>, <strong>poteuxx.github.io</strong></div><div class="activity-time">Mai 2026</div></div></div>
+          <div class="activity-item"><div class="activity-icon">🏪</div><div><div class="activity-text">Déploiement du <strong>ST Store</strong> avec 7 produits — <strong>WeedAPI Pro</strong>, <strong>SecureScanner Pro</strong>, <strong>Swushi Emu</strong>...</div><div class="activity-time">Avril 2026</div></div></div>
+          <div class="activity-item"><div class="activity-icon">🛡️</div><div><div class="activity-text">Publication de <strong>osint-tool-html</strong> — Suite OSINT complète: Ping, Traceroute, Whois, SSL, IP Geolocation</div><div class="activity-time">Janvier 2026</div></div></div>
+          <div class="activity-item"><div class="activity-icon">🎮</div><div><div class="activity-text">Gaming PC Optimizer <strong>gaming-pc-opti-st</strong> — overclocking, drivers, performance ⭐ 1</div><div class="activity-time">Février 2026</div></div></div>
+        </div>
+      </div>
+
+      <!-- REPOS TAB -->
+      <div class="tab-content" id="tab-repos">
+        <div class="repos-grid" id="repos-grid"></div>
+      </div>
+
+      <!-- QUI TU ES TAB -->
+      <div class="tab-content" id="tab-qui">
+        <div class="qui-section reveal">
+          <div class="qui-title">🧬 Qui tu es — Portrait Complet</div>
+          <div class="qui-subtitle">Analyse basée sur 19 repositories GitHub + sites live déployés — Mai 2026</div>
+
+          <div class="qui-domains">
+            <div class="domain-card"><div class="domain-icon">🌐</div><div class="domain-name">Web Front-End</div><div class="domain-desc">HTML/CSS/JS, TMDB API, GitHub Pages, animations</div></div>
+            <div class="domain-card"><div class="domain-icon">🛡️</div><div class="domain-name">Cybersécurité & OSINT</div><div class="domain-desc">Scanner, Whois, SSL, Hash, IP Geolocation, Email Verifier</div></div>
+            <div class="domain-card"><div class="domain-icon">🎬</div><div class="domain-name">Streaming & Média</div><div class="domain-desc">3 plateformes streaming, lecteur musique, anti-pub</div></div>
+            <div class="domain-card"><div class="domain-icon">🎮</div><div class="domain-name">Gaming & Émulation</div><div class="domain-desc">Nintendo Switch emu, Game Library, iOS Launcher</div></div>
+            <div class="domain-card"><div class="domain-icon">🏪</div><div class="domain-name">Produit & Commerce</div><div class="domain-desc">Boutique ST avec 7 produits commerciaux déployés</div></div>
+            <div class="domain-card"><div class="domain-icon">🤖</div><div class="domain-name">Intelligence Artificielle</div><div class="domain-desc">ai-generation, personnalisation d'IA, system prompts</div></div>
+            <div class="domain-card"><div class="domain-icon">⚙️</div><div class="domain-name">Systèmes Bas Niveau</div><div class="domain-desc">DLL injection, Minecraft Forge, remappage manette</div></div>
+            <div class="domain-card"><div class="domain-icon">🔧</div><div class="domain-name">Outils Développeur</div><div class="domain-desc">Éditeur Markdown/HTML, Crosshair Editor, GIF Sandbox</div></div>
+          </div>
+
+          <blockquote class="qui-quote">
+            Tu es un <strong>entrepreneur technologique autodidacte du Québec</strong>, qui a déjà bâti une marque réelle (<strong>SolutionsTechnologie</strong>), <strong>19 projets publics</strong>, <strong>7 produits commerciaux</strong>, et une suite d'outils qui couvre la sécurité, le streaming, le gaming, l'IA et le développement web.<br><br>
+            Tu construis pour résoudre <strong>tes propres problèmes</strong> — pas de tutoriels, pas de clones. Ton instinct produit est rare : tu penses en <strong>solutions complètes</strong>, avec noms, descriptions et stratégie de déploiement.<br><br>
+            Au Québec on dirait : <strong>"T'as de l'allure, pis tu livres la marchandise."</strong>
+          </blockquote>
+        </div>
+
+        <!-- ST STORE -->
+        <div id="store" class="store-section reveal">
+          <div class="section-title">🏪 SolutionsTechnologie Store — Produits</div>
+          <div class="store-grid">
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/weedapipro.html','_blank')"><div class="store-icon">🎮</div><div class="store-name">WeedAPI Pro</div><div class="store-desc">Exécuteur Lua, exploit sécurisé</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/securescannerpro.html','_blank')"><div class="store-icon">🛡️</div><div class="store-name">SecureScanner Pro</div><div class="store-desc">Scanner + cote de dangerosité</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/crosshaireditor.html','_blank')"><div class="store-icon">🎯</div><div class="store-name">Crosshair Editor</div><div class="store-desc">Viseur custom précision avancée</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/gifsandboxes.html','_blank')"><div class="store-icon">🧪</div><div class="store-name">GIFSandBoxes</div><div class="store-desc">Animations GIF interactives</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/audiost.html','_blank')"><div class="store-icon">🎵</div><div class="store-name">AudioST</div><div class="store-desc">Audio immersif et optimisé</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/swushiemu.html','_blank')"><div class="store-icon">🕹️</div><div class="store-name">Swushi Emu</div><div class="store-desc">Émulation Switch haute perf</div></div>
+            <div class="store-card" onclick="window.open('https://poteuxx.github.io/st-store/browserst.html','_blank')"><div class="store-icon">🌐</div><div class="store-name">BrowserST</div><div class="store-desc">Navigateur rapide & sécurisé</div></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <p>Fait avec ❤️ par <a href="https://github.com/poteuxx" target="_blank">poteuxx</a> · <strong>SolutionsTechnologie</strong> · Québec, Canada 🍁</p>
+  <p style="margin-top:8px;font-size:11px">Analytics généré le <span id="gen-date"></span></p>
+</footer>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+const pts = Array.from({length:60},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5}));
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(57,211,83,0.2)';ctx.fill();
+  });
+  pts.forEach((a,i)=>pts.forEach((b,j)=>{if(i>=j)return;const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(57,211,83,${(1-d/120)*.06})`;ctx.lineWidth=.5;ctx.stroke()}}));
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// TYPEWRITER
+const phrases=['Bâtisseur de solutions 🛠️','Créateur de technologies ⚡','Développeur québécois 🍁','19 projets live 🚀','SolutionsTechnologie 🏪'];
+let pi=0,ci=0,del=false;
+const tw=document.getElementById('tw');
+function typewrite(){
+  const phrase=phrases[pi];
+  if(!del){tw.textContent=phrase.slice(0,++ci);if(ci===phrase.length){del=true;setTimeout(typewrite,1500);return}}
+  else{tw.textContent=phrase.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length}}
+  setTimeout(typewrite,del?40:80);
+}
+typewrite();
+
+// CLOCK QC
+function updateClock(){
+  const d=new Date();
+  const qc=new Date(d.toLocaleString('en-US',{timeZone:'America/Toronto'}));
+  const h=qc.getHours().toString().padStart(2,'0');
+  const m=qc.getMinutes().toString().padStart(2,'0');
+  document.getElementById('qc-time').textContent=`${h}:${m} (UTC -05:00)`;
+}
+updateClock(); setInterval(updateClock,60000);
+
+// DATE
+document.getElementById('gen-date').textContent=new Date().toLocaleDateString('fr-CA',{year:'numeric',month:'long',day:'numeric'});
+
+// COUNTERS
+function animateCounter(el,target,duration=1500){
+  let start=0,step=target/duration*16;
+  const timer=setInterval(()=>{start=Math.min(start+step,target);el.textContent=Math.round(start);if(start>=target)clearInterval(timer)},16);
+}
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('[data-target]').forEach(el=>animateCounter(el,+el.dataset.target));document.querySelectorAll('[data-width]').forEach(el=>{el.style.width=el.dataset.width});observer.disconnect()}})},{threshold:.3});
+observer.observe(document.querySelector('.stats-row'));
+
+// SCROLL REVEAL
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// CONTRIBUTION GRAPH
+const months=['Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc','Jan','Fév','Mar','Avr'];
+const days=['','Lun','','Mer','','Ven',''];
+const mEl=document.getElementById('graph-months');
+months.forEach(m=>{const d=document.createElement('div');d.className='graph-month';d.textContent=m;mEl.appendChild(d)});
+const rEl=document.getElementById('graph-rows');
+const weights=[0,.05,.15,.35,.6,.85,1,.9,.7,.5,.3,.2];
+days.forEach((day,di)=>{
+  const row=document.createElement('div');row.className='graph-row';
+  const lbl=document.createElement('div');lbl.className='graph-label';lbl.textContent=day;row.appendChild(lbl);
+  const cells=document.createElement('div');cells.className='graph-cells';
+  for(let w=0;w<52;w++){
+    const c=document.createElement('div');c.className='cell';
+    const mi=Math.floor(w/4.3);
+    const base=weights[Math.min(mi,11)];
+    const r=Math.random();
+    const contrib=r<base*.7+.05?Math.random()<.3?'l4':Math.random()<.5?'l3':Math.random()<.6?'l2':'l1':'';
+    if(contrib)c.classList.add(contrib);
+    c.title=`${contrib?'Contributions':'Aucune contribution'}`;
+    cells.appendChild(c);
+  }
+  row.appendChild(cells);rEl.appendChild(row);
+});
+
+// REPOS
+const repos=[
+  {name:'lovetruth',desc:'Message d\'amour animé en français — cœurs et fleurs 💕',lang:'HTML',date:'12 mai 2026',url:'https://github.com/poteuxx/lovetruth',icon:'❤️',stars:0},
+  {name:'tracks-library',desc:'Bibliothèque musicale avec visualiseurs animés et raccourcis clavier 🎵',lang:'HTML',date:'10 mai 2026',url:'https://github.com/poteuxx/tracks-library',icon:'🎵',stars:0},
+  {name:'poteuxx.github.io',desc:'Hub central — Centralisation de services & outils web SolutionsTechnologie 🌐',lang:'HTML',date:'10 mai 2026',url:'https://poteuxx.github.io',icon:'🌐',stars:0,live:'https://poteuxx.github.io'},
+  {name:'streaming-library',desc:'Poteuxx Streaming Hub — Netflix VF gratuit, 20 serveurs, anti-pub 🎬',lang:'HTML',date:'9 mai 2026',url:'https://github.com/poteuxx/streaming-library',icon:'🎬',stars:0,live:'https://poteuxx.github.io/streaming-library/'},
+  {name:'MyFlix',desc:'BlueFlix • Cinema Hub — Interface cinéma premium 🎥',lang:'HTML',date:'30 avr 2026',url:'https://github.com/poteuxx/MyFlix',icon:'🎥',stars:0,live:'https://poteuxx.github.io/MyFlix/'},
+  {name:'st-store',desc:'SolutionsTechnologie Store — 7 produits: WeedAPI Pro, SecureScanner, Crosshair Editor... 🏪',lang:'HTML',date:'20 avr 2026',url:'https://github.com/poteuxx/st-store',icon:'🏪',stars:1,tags:['store','solutionstechnologie'],live:'https://poteuxx.github.io/st-store/'},
+  {name:'securescannerpro',desc:'Scanner de sécurité professionnel avec cote de dangerosité 🛡️',lang:'HTML',date:'20 avr 2026',url:'https://github.com/poteuxx/securescannerpro',icon:'🛡️',stars:0},
+  {name:'webhub-login',desc:'Système d\'authentification WebHub — connexion sécurisée 🔐',lang:'HTML',date:'20 avr 2026',url:'https://github.com/poteuxx/webhub-login',icon:'🔐',stars:0},
+  {name:'dva-engineering-os',desc:'Environnement OS d\'ingénierie DVA — système custom ⚙️',lang:'HTML',date:'20 avr 2026',url:'https://github.com/poteuxx/dva-engineering-os',icon:'⚙️',stars:0},
+  {name:'game-library',desc:'Bibliothèque de jeux complète — catalogue organisé moderne 🕹️',lang:'HTML',date:'28 fév 2026',url:'https://github.com/poteuxx/game-library',icon:'🕹️',stars:0},
+  {name:'ios-game-launcher',desc:'Launcher de jeux iOS — interface native moderne 📱',lang:'HTML',date:'24 fév 2026',url:'https://github.com/poteuxx/ios-game-launcher',icon:'📱',stars:0},
+  {name:'openstream',desc:'Plateforme de streaming ouverte — API flexible 📡',lang:'JavaScript',date:'23 fév 2026',url:'https://github.com/poteuxx/openstream',icon:'📡',stars:0},
+  {name:'torrent-web-manager',desc:'Gestionnaire de torrents via navigateur web — interface propre ⬇️',lang:'JavaScript',date:'23 fév 2026',url:'https://github.com/poteuxx/torrent-web-manager',icon:'⬇️',stars:0},
+  {name:'st-solution',desc:'ST Solution — Outil de conception de PC, PCPartPicker intégré 🖥️',lang:'HTML',date:'22 fév 2026',url:'https://github.com/poteuxx/st-solution',icon:'🖥️',stars:1,tags:['pcpartpicker','pc-builds'],live:'https://poteuxx.github.io/st-solution/'},
+  {name:'gaming-pc-opti-st',desc:'Gaming PC Performance Optimizer — overclocking, drivers, performance 🚀',lang:'HTML',date:'16 fév 2026',url:'https://github.com/poteuxx/gaming-pc-opti-st',icon:'🚀',stars:1,tags:['gaming','overclocking','performance'],live:'https://poteuxx.github.io/gaming-pc-opti-st/'},
+  {name:'osint-tool-html',desc:'OSINT Master — Email Verifier, Ping, Traceroute, Whois, SSL, IP Geo 🔎',lang:'HTML',date:'16 jan 2026',url:'https://github.com/poteuxx/osint-tool-html',icon:'🔎',stars:1,tags:['osint','security'],live:'https://poteuxx.github.io/osint-tool-html/'},
+  {name:'ai-generation',desc:'Génération par intelligence artificielle — outils IA modernes 🤖',lang:'HTML',date:'16 jan 2026',url:'https://github.com/poteuxx/ai-generation',icon:'🤖',stars:1},
+  {name:'ostiguy-tech',desc:'SolutionsTechnologie — Pages de déploiement, stratégie web 📄',lang:'HTML',date:'16 jan 2026',url:'https://github.com/poteuxx/ostiguy-tech',icon:'📄',stars:1,tags:['deployement','web'],live:'https://poteuxx.github.io/ostiguy-tech/'},
+  {name:'markdown-html-editor',desc:'Markdown ↔ HTML Live Editor — édition en temps réel ✏️',lang:'HTML',date:'16 jan 2026',url:'https://github.com/poteuxx/markdown-html-editor',icon:'✏️',stars:1,tags:['editor','markdown'],live:'https://poteuxx.github.io/markdown-html-editor/'},
+];
+const grid=document.getElementById('repos-grid');
+repos.forEach((r,i)=>{
+  const card=document.createElement('div');
+  card.className='repo-card';card.style.animationDelay=`${i*0.05}s`;
+  card.innerHTML=`
+    <div class="repo-top">
+      <span><span class="repo-icon">${r.icon}</span><a class="repo-name" href="${r.url}" target="_blank">${r.name}</a></span>
+      <span class="repo-public">Public</span>
+    </div>
+    <div class="repo-desc">${r.desc}</div>
+    ${r.tags?`<div class="repo-tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:''}
+    <div class="repo-footer">
+      <div class="lang-dot" style="background:${r.lang==='JavaScript'?'#f1e05a':'#e34c26'};width:12px;height:12px;border-radius:50%;display:inline-block"></div>
+      ${r.lang}
+      ${r.stars?`<span class="repo-stars">⭐ ${r.stars}</span>`:''}
+      ${r.live?`<a href="${r.live}" target="_blank" style="color:var(--green);font-size:11px;margin-left:auto">🔗 Live</a>`:''}
+      <span style="margin-left:${r.live?'0':'auto'}">${r.date}</span>
+    </div>`;
+  grid.appendChild(card);
+});
+
+// TABS
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  const tabs=['overview','repos','qui'];
+  const idx=tabs.indexOf(id);
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+
+// KONAMI / EASTER EGG
+let keys=[];
+document.addEventListener('keydown',e=>{
+  keys.push(e.key);keys=keys.slice(-10);
+  if(keys.join('')==='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightba'){
+    alert('🍁 Konamiki québécois activé! T\'es un vrai builder, André! 🚀');
+  }
+});
+</script>
+</body>
+</html>
